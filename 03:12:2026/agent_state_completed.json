@@ -1,0 +1,87 @@
+{
+  "goal": "What were total sales in March, and what is 12% of that?",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Work toward the user's goal one step at a time. Return an object with thought and either tool plus arguments, or final. Include tokens_used for this LLM response. Provide a Final Answer when done."
+    },
+    {
+      "role": "user",
+      "content": "What were total sales in March, and what is 12% of that?"
+    },
+    {
+      "role": "assistant",
+      "content": {
+        "thought": "Look up March sales.",
+        "tool": "get_sales",
+        "arguments": {
+          "month": "March"
+        },
+        "tokens_used": 12
+      }
+    },
+    {
+      "role": "tool",
+      "name": "get_sales",
+      "content": {
+        "month": "March",
+        "total": 482000,
+        "currency": "USD",
+        "transactions": 0
+      }
+    },
+    {
+      "role": "assistant",
+      "content": {
+        "thought": "Calculate 12 percent of the total.",
+        "tool": "calculate",
+        "arguments": {
+          "expression": "482000*0.12"
+        },
+        "tokens_used": 10
+      }
+    },
+    {
+      "role": "tool",
+      "name": "calculate",
+      "content": 57840.0
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "tool": "get_sales",
+      "arguments": {
+        "month": "March"
+      },
+      "duration_seconds": 1.1e-05,
+      "tokens": 12,
+      "observation": {
+        "month": "March",
+        "total": 482000,
+        "currency": "USD",
+        "transactions": 0
+      }
+    },
+    {
+      "step": 2,
+      "tool": "calculate",
+      "arguments": {
+        "expression": "482000*0.12"
+      },
+      "duration_seconds": 0.000217,
+      "tokens": 10,
+      "observation": 57840.0
+    },
+    {
+      "step": 3,
+      "tool": "—",
+      "duration_seconds": 4e-06,
+      "tokens": 14,
+      "observation": "completed"
+    }
+  ],
+  "tokens_used": 36,
+  "status": "completed",
+  "final_answer": "Final Answer: March sales were 482000 and 12% of that is 57840."
+}
